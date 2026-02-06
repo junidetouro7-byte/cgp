@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure the canvas background is visible behind content */
+html, body, #root {
+  height: 100%;
+  background-color: #fff;
+}
+
+.bg-hero {
+  background-image: url('/hero.png');
+  background-repeat: no-repeat;
+  /* default (laptop/desktop) */
+  background-position: right 0 bottom 2rem;
+  background-size: contain;
+}
+
+/* mobile overrides */
+@media (max-width: 767px) {
+  .bg-hero {
+    background-position: right 0 bottom 4rem;
+  }
+}
+
+canvas { display: block; }
+
+/* Gold glint text effect */
+.gold-glint {
+  background-image: linear-gradient(90deg, #b45309 0%, #f4a019 50%, #b45309 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gold-glint 3s linear infinite;
+}
+
+@keyframes gold-glint {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
